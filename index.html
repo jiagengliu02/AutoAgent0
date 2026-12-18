@@ -5,14 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fbfcfe">
   <meta name="description" content="AutoAgent0 augments driving experts with independent scene assessment, rule-based trajectory verification, and feedback-driven recovery. Explore the method and closed-loop driving results.">
-  <meta property="og:title" content="AutoAgent0 · An Agentic Runtime for Safe Closed-loop Driving">
-  <meta property="og:description" content="AutoAgent0: An Agentic Runtime for Safe Closed-loop Driving.">
-  <meta property="og:image" content="assets/figures/AutoAgent0_logo_clean.png">
-  <title>AutoAgent0 | An Agentic Runtime for Safe Closed-loop Driving</title>
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jiagengliu02.github.io/AutoAgent0/">
+  <meta property="og:title" content="AutoAgent0 · An Agentic Runtime for Safe Closed-Loop Driving (ICLR 2027)">
+  <meta property="og:description" content="AutoAgent0: An Agentic Runtime for Safe Closed-Loop Driving. ICLR 2027.">
+  <meta property="og:image" content="https://jiagengliu02.github.io/AutoAgent0/assets/figures/AutoAgent0_logo_clean.png">
+  <meta property="og:image:alt" content="AutoAgent0 robot car logo">
+  <meta name="twitter:card" content="summary">
+  <title>AutoAgent0 | An Agentic Runtime for Safe Closed-Loop Driving</title>
   <link rel="icon" href="assets/figures/AutoAgent0_logo_clean.png" type="image/png">
-  <link rel="stylesheet" href="styles.css?v=20261014-logo-alignment">
-  <script src="content.js?v=demo-1792092854" defer></script>
-  <script src="app.js?v=20261014-author-websites" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261217-iclr2027">
+  <script src="content.js?v=20261217-iclr2027" defer></script>
+  <script src="app.js?v=20261217-iclr2027" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#abstract">Skip to content</a>
@@ -28,12 +32,14 @@
   <main id="top" class="page">
     <section class="hero" aria-labelledby="project-title">
       <h1 id="project-title"><img src="assets/figures/AutoAgent0_logo_clean.png" alt="AutoAgent0 robot car" width="90" height="78"><span>AutoAgent<span class="hero-zero">0</span></span></h1>
-      <p class="hero-subtitle">An Agentic Runtime for Safe Closed-loop Driving</p>
+      <p class="hero-subtitle">An Agentic Runtime for Safe Closed-Loop Driving</p>
+      <p class="venue-badge"><span>ICLR 2027</span></p>
       <div class="authors" id="authors" aria-label="Authors"><span class="author"><a href="https://jiagengliu02.github.io/" target="_blank" rel="noopener">Jiageng Liu</a><sup>1</sup></span><span class="author"><a href="https://sethzhao506.github.io/" target="_blank" rel="noopener">Seth Z. Zhao</a><sup>1,*</sup></span><span class="author"><a href="https://zewei-zhou.github.io/" target="_blank" rel="noopener">Zewei Zhou</a><sup>1,*</sup></span><span class="author"><a href="https://www.linkedin.com/in/alejandro-huerta42/" target="_blank" rel="noopener">Alejandro Huerta</a><sup>1</sup></span><span class="author"><a href="https://www.linkedin.com/in/aidan-bayer-calvert/" target="_blank" rel="noopener">Aidan Bayer-Calvert</a><sup>1</sup></span><span class="author"><a href="https://www.linkedin.com/in/rebecca-bao-c13752hz/" target="_blank" rel="noopener">Yuxin Bao</a><sup>1</sup></span><span class="author"><a href="https://darthutopian.github.io/" target="_blank" rel="noopener">Haotian Lin</a><sup>2</sup></span><span class="author"><a href="https://www.linkedin.com/in/robert-spataru/" target="_blank" rel="noopener">Robert Spataru</a><sup>1</sup></span><span class="author"><a href="https://zijuncui.com/" target="_blank" rel="noopener">Zijun Cui</a><sup>3</sup></span><span class="author"><a href="https://evelinehong.github.io/" target="_blank" rel="noopener">Yining Hong</a><sup>4</sup></span><span class="author"><a href="https://boleizhou.github.io/" target="_blank" rel="noopener">Bolei Zhou</a><sup>1</sup></span><span class="author"><a href="https://mobility-lab.seas.ucla.edu/about/" target="_blank" rel="noopener">Jiaqi Ma</a><sup>1</sup></span></div>
       <ul class="affiliations" id="affiliations" aria-label="Author affiliations"><li><a class="affiliation affiliation-1" href="https://www.ucla.edu/" target="_blank" rel="noopener" aria-label="1: University of California, Los Angeles"><sup>1</sup><img src="assets/logos/ucla.svg" alt="University of California, Los Angeles" title="UCLA"></a></li><li><a class="affiliation affiliation-2" href="https://www.cmu.edu/" target="_blank" rel="noopener" aria-label="2: Carnegie Mellon University"><sup>2</sup><img src="assets/logos/cmu.svg" alt="Carnegie Mellon University" title="CMU"></a></li><li><a class="affiliation affiliation-3" href="https://www.utdallas.edu/" target="_blank" rel="noopener" aria-label="3: The University of Texas at Dallas"><sup>3</sup><img src="assets/logos/ut-dallas.svg?v=20261014" alt="The University of Texas at Dallas" title="UT Dallas"></a></li><li><a class="affiliation affiliation-4" href="https://www.stanford.edu/" target="_blank" rel="noopener" aria-label="4: Stanford University"><sup>4</sup><img src="assets/logos/stanford.png" alt="Stanford University" title="Stanford"></a></li></ul>
       <p class="author-note"><sup>*</sup> Project leaders and corresponding authors: <a href="mailto:sethzhao506@g.ucla.edu">Seth Z. Zhao</a> and <a href="mailto:zeweizhou@ucla.edu">Zewei Zhou</a></p>
       <div class="hero-links">
         <a class="button primary" id="paper-link" href="https://arxiv.org/abs/2610.18866" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3H6v18h12V7Z M14 3v5h4 M9 12h6 M9 16h6"/></svg> Paper</a>
+        <a class="button" id="openreview-link" href="https://openreview.net/forum?id=yNnjQDCNj4" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v11H9l-5 4Z M8 9h8 M8 12h5"/></svg> OpenReview</a>
         <a class="button" href="#demonstrations"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3Z"/></svg> Demonstrations</a>
         <a class="button" href="#citation"><span class="code-icon" aria-hidden="true">{ }</span> BibTeX</a>
         <a class="button" id="code-link" href="https://github.com/jiagengliu02/AutoAgent0" target="_blank" rel="noopener"><span class="code-icon" aria-hidden="true">&lt;/&gt;</span> Code</a>

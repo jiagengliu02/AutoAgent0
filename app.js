@@ -37,15 +37,36 @@
     slot.setAttribute('aria-label', `${item.title}. ${failed ? 'Video unavailable.' : 'Video coming soon.'}${poster ? item.posterIsVideoFrame ? ' Background is a video frame.' : ' Background is a paper illustration.' : ''}`);
   }
 
+  // Only the hero video loads on page open; other videos load and play when scrolled into view.
+  const lazyVideos = 'IntersectionObserver' in window ? new IntersectionObserver(entries => entries.forEach(({ target: video, isIntersecting }) => {
+    if (isIntersecting) {
+      if (video.dataset.userPaused !== 'true') video.play().catch(() => { /* Native controls remain available. */ });
+    } else if (!video.paused) {
+      video.dataset.autoPausing = 'true';
+      video.pause();
+    }
+  }), { rootMargin: '150px 0px' }) : null;
+
   function mountVideo(container, item) {
     const slot = document.createElement('div'); slot.className = 'video-slot';
     container.append(slot);
     const src = safeURL(item.src);
     if (!src) { placeholder(slot, item); return; }
     const video = document.createElement('video');
-    video.controls = true; video.playsInline = true; video.preload = 'auto';
+    const eager = Boolean(item.eager || container.closest('.hero-media')) || !lazyVideos;
+    video.controls = true; video.playsInline = true;
+    video.preload = eager ? 'auto' : item.preload || 'none';
     // Muted inline playback allows autoplay without a prior user gesture.
-    video.autoplay = true; video.defaultMuted = true; video.muted = true;
+    video.autoplay = eager; video.defaultMuted = true; video.muted = true;
+    if (!eager) {
+      // Pauses by the viewer are respected; pauses caused by scrolling away resume on return.
+      video.addEventListener('pause', () => {
+        if (video.dataset.autoPausing === 'true') delete video.dataset.autoPausing;
+        else if (!video.ended) video.dataset.userPaused = 'true';
+      });
+      video.addEventListener('play', () => { delete video.dataset.userPaused; });
+      lazyVideos.observe(video);
+    }
     video.loop = Boolean(item.loop);
     video.setAttribute('aria-label', item.title);
     const poster = safeURL(item.poster); if (poster) video.poster = poster;
@@ -167,7 +188,7 @@
   }
   function showScenario(index) {
     const scenario = data.scenarios[index];
-    $$('#scenario-videos video').forEach(video => { video.pause(); video.removeAttribute('src'); video.load(); });
+    $$('#scenario-videos video').forEach(video => { lazyVideos?.unobserve(video); video.pause(); video.removeAttribute('src'); video.load(); });
     $('#scenario-title').textContent = scenario.title;
     $('#scenario-counter').textContent = `${String(index + 1).padStart(2, '0')} / ${String(data.scenarios.length).padStart(2, '0')}`;
     $$('#scenario-tabs button').forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
