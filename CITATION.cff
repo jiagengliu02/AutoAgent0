@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use AutoAgent0 in your research, please cite our ICLR 2027 paper."
+title: AutoAgent0
+type: software
+authors:
+  - name: AutoAgent0 contributors
+repository-code: https://github.com/jiagengliu02/AutoAgent0
+url: https://jiagengliu02.github.io/AutoAgent0/
+preferred-citation:
+  type: conference-paper
+  title: "AutoAgent0: An Agentic Runtime for Safe Closed-Loop Driving"
+  authors:
+    - family-names: Liu
+      given-names: Jiageng
+    - family-names: Zhao
+      given-names: Seth Z.
+    - family-names: Zhou
+      given-names: Zewei
+    - family-names: Huerta
+      given-names: Alejandro
+    - family-names: Bayer-Calvert
+      given-names: Aidan
+    - family-names: Bao
+      given-names: Yuxin
+    - family-names: Lin
+      given-names: Haotian
+    - family-names: Spataru
+      given-names: Robert
+    - family-names: Cui
+      given-names: Zijun
+    - family-names: Hong
+      given-names: Yining
+    - family-names: Zhou
+      given-names: Bolei
+    - family-names: Ma
+      given-names: Jiaqi
+  conference:
+    name: ICLR 2027
+  collection-title: The Fifteenth International Conference on Learning Representations
+  year: 2027
+  url: https://openreview.net/forum?id=yNnjQDCNj4

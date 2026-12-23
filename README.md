@@ -1,20 +1,40 @@
-# AutoAgent0: An Agentic Runtime for Safe Closed-Loop Driving
+<div align="center">
 
-Jiageng Liu, Seth Z. Zhao, Zewei Zhou, Alejandro Huerta, Aidan Bayer-Calvert, Yuxin Bao, Haotian Lin, Robert Spataru, Zijun Cui, Yining Hong, Bolei Zhou, Jiaqi Ma
+# <img src="docs/assets/autoagent0.png" alt="" width="50" align="center"> AutoAgent0
 
-UCLA · Carnegie Mellon University · UT Dallas · Stanford University
+**An Agentic Runtime for Safe Closed-Loop Driving**
 
-[Paper](https://arxiv.org/abs/2610.18866) | [Project Page](https://jiagengliu02.github.io/AutoAgent0/) | [Quick Start](docs/quickstart.md)
+[![ICLR 2027 on OpenReview](https://img.shields.io/badge/ICLR_2027-OpenReview-3157A4)](https://openreview.net/forum?id=yNnjQDCNj4)
+[![arXiv 2610.18866](https://img.shields.io/badge/arXiv-2610.18866-B31B1B?logo=arxiv)](https://arxiv.org/abs/2610.18866)
+[![Project Page](https://img.shields.io/badge/Project_Page-6554C0)](https://jiagengliu02.github.io/AutoAgent0/)
+[![License: Academic Research](https://img.shields.io/badge/License-Academic_Research-147D73)](LICENSE)
+
+[Jiageng Liu](https://jiagengliu02.github.io/)<sup>1</sup> &ensp; [Seth Z. Zhao](https://sethzhao506.github.io/)<sup>1,&#42;</sup> &ensp; [Zewei Zhou](https://zewei-zhou.github.io/)<sup>1,&#42;</sup> &ensp; [Alejandro Huerta](https://www.linkedin.com/in/alejandro-huerta42/)<sup>1</sup><br>
+[Aidan Bayer-Calvert](https://www.linkedin.com/in/aidan-bayer-calvert/)<sup>1</sup> &ensp; [Yuxin Bao](https://c13752hz.github.io/)<sup>1</sup> &ensp; [Haotian Lin](https://darthutopian.github.io/)<sup>2</sup> &ensp; [Robert Spataru](https://www.linkedin.com/in/robert-spataru/)<sup>1</sup><br>
+[Zijun Cui](https://zijuncui.com/)<sup>3</sup> &ensp; [Yining Hong](https://evelinehong.github.io/)<sup>4</sup> &ensp; [Bolei Zhou](https://boleizhou.github.io/)<sup>1</sup> &ensp; [Jiaqi Ma](https://mobility-lab.seas.ucla.edu/about/)<sup>1</sup>
+
+<sup>1</sup>[UCLA](https://www.ucla.edu/) &ensp; <sup>2</sup>[Carnegie Mellon University](https://www.cmu.edu/) &ensp; <sup>3</sup>[UT Dallas](https://www.utdallas.edu/) &ensp; <sup>4</sup>[Stanford University](https://www.stanford.edu/)
+
+<sup>&#42;</sup> Project leaders and corresponding authors · [Seth Z. Zhao](mailto:sethzhao506@g.ucla.edu) and [Zewei Zhou](mailto:zeweizhou@ucla.edu)
+
+**[Quick Start](docs/quickstart.md)** · [Checkpoints](docs/quickstart.md#checkpoints) · [Demos](https://jiagengliu02.github.io/AutoAgent0/#demonstrations) · [Results](#results) · [Citation](#citation)
+
+</div>
 
 https://github.com/user-attachments/assets/11e13673-be87-4c94-b13d-291de7a89fda
 
+## News
+
+- **Dec 2026** · AutoAgent0 was accepted at [ICLR 2027](https://openreview.net/forum?id=yNnjQDCNj4).
+- **Oct 2026** · We released the [paper](https://arxiv.org/abs/2610.18866), [code](agenticdriving/), and [checkpoints](checkpoints/).
+
 ## Introduction
 
-**AutoAgent0** is an agentic runtime for safe closed-loop driving. It augments frozen driving experts with independent scene assessment, trajectory verification, and feedback-driven recovery.
+This is the official implementation of **AutoAgent0**, a runtime that checks a driving expert’s proposed trajectory before execution. If the trajectory fails verification, AutoAgent0 plans an alternative without retraining the expert.
 
-- **Scene context refinement** combines complementary perception skills to identify safety-critical actors and refine the context used for verification.
-- **Rule-based verification** checks nominal and recovery trajectories before execution.
-- **Recovery planning** constructs alternative maneuvers from action primitives and iteratively refines them using verifier feedback when nominal execution becomes unreliable.
+- **[Scene context refinement](detection/closed_loop_detection.py)** uses independent detectors to identify pedestrians and static obstacles the expert may have missed.
+- **[Rule-based verification](agenticdriving/verifiers/pdms.py)** checks each trajectory for collision risk, road boundaries, and progress along the route.
+- **[Recovery planning](agenticdriving/orchestrator.py)** uses verifier feedback to refine maneuvers such as waiting, creeping forward, or steering around an obstacle.
 
 ![AutoAgent0 runtime overview](docs/assets/overview.png)
 
@@ -33,18 +53,20 @@ https://github.com/user-attachments/assets/11e13673-be87-4c94-b13d-291de7a89fda
 
 ## Quick Start
 
-[Installation and evaluation](docs/quickstart.md)
+The [setup guide](docs/quickstart.md#setup) covers CARLA and Fail2Drive. Check the [model checkpoints](docs/quickstart.md#checkpoints), then follow the [evaluation instructions](docs/quickstart.md#evaluation) to run a single route or all 200 episodes.
 
 ## Citation
 
+If you use AutoAgent0 in your research, please cite our [ICLR 2027 paper](https://openreview.net/forum?id=yNnjQDCNj4).
+
 ```bibtex
-@misc{autoagent0,
+@inproceedings{liu2027autoagent0,
   title = {{AutoAgent0}: An Agentic Runtime for Safe Closed-Loop Driving},
-  author = {Liu, Jiageng and Zhao, Seth Z. and Zhou, Zewei and Huerta, Alejandro and Bayer-Calvert, Aidan and Bao, Yuxin and Lin, Haotian and Spataru, Robert and Cui, Zijun and Hong, Yining and Zhou, Bolei and Ma, Jiaqi},
-  year = {2026},
-  eprint = {2610.18866},
-  archivePrefix = {arXiv},
-  primaryClass = {cs.RO},
-  url = {https://arxiv.org/abs/2610.18866}
+  author = {Liu, Jiageng and Zhao, Seth Z. and Zhou, Zewei and Huerta, Alejandro and
+            Bayer-Calvert, Aidan and Bao, Yuxin and Lin, Haotian and Spataru, Robert and
+            Cui, Zijun and Hong, Yining and Zhou, Bolei and Ma, Jiaqi},
+  booktitle = {The Fifteenth International Conference on Learning Representations},
+  year = {2027},
+  url = {https://openreview.net/forum?id=yNnjQDCNj4}
 }
 ```
